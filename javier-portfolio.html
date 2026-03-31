@@ -27,6 +27,21 @@
     overflow-x: hidden;
   }
 
+  /* LANG SWITCHER */
+  .lang-switcher {
+    display: flex; gap: 4px; align-items: center;
+  }
+  .lang-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--slate);
+    background: none; border: 1px solid transparent;
+    padding: 4px 9px; cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .lang-btn:hover { color: var(--gold); }
+  .lang-btn.active { color: var(--gold); border-color: rgba(201,168,76,0.4); }
+
   /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -41,6 +56,7 @@
     font-size: 1.4rem; color: var(--gold);
     letter-spacing: 1px; text-decoration: none;
   }
+  .nav-right { display: flex; align-items: center; gap: 36px; }
   .nav-links { display: flex; gap: 36px; list-style: none; }
   .nav-links a {
     font-family: 'IBM Plex Mono', monospace;
@@ -271,6 +287,10 @@
     .skills-grid, .services-grid { grid-template-columns: 1fr; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
   }
+
+  /* Lang transition */
+  [data-i18n] { transition: opacity 0.18s; }
+  .lang-fade { opacity: 0; }
 </style>
 </head>
 <body>
@@ -278,30 +298,37 @@
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="#hero">Javier</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Stack</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#skills" data-i18n="nav_stack">Stack</a></li>
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('uz')">UZ</button>
+    </div>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-grid">
     <div>
-      <p class="hero-eyebrow">// Java Software Engineer</p>
+      <p class="hero-eyebrow" data-i18n="hero_eyebrow">// Java Software Engineer</p>
       <h1 class="hero-name">Javokhir<br>Ganiboev</h1>
-      <p class="hero-desc">
+      <p class="hero-desc" data-i18n="hero_desc">
         Middle Java Backend Developer with <strong>nearly 2 years of enterprise experience</strong>.
         I design and ship production-grade systems using <strong>Spring Boot, RESTful APIs</strong>,
         and clean architecture — currently at <strong>DataPrizma LLC</strong>, building systems
         that operate at scale.
       </p>
       <div class="hero-cta">
-        <a href="https://t.me/javokhir_nw" target="_blank" class="btn-primary">Get in Touch</a>
-        <a href="#services" class="btn-outline">View Services →</a>
+        <a href="https://t.me/javokhir_nw" target="_blank" class="btn-primary" data-i18n="hero_cta1">Get in Touch</a>
+        <a href="#services" class="btn-outline" data-i18n="hero_cta2">View Services →</a>
       </div>
     </div>
     <div class="hero-code-wrap">
@@ -338,11 +365,11 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="section-inner">
-    <p class="section-label">// 01 — About</p>
-    <h2 class="section-title">Who am I?</h2>
+    <p class="section-label" data-i18n="about_label">// 01 — About</p>
+    <h2 class="section-title" data-i18n="about_title">Who am I?</h2>
     <div class="divider"></div>
     <div class="about-grid">
-      <div class="about-text">
+      <div class="about-text" data-i18n="about_text">
         <p>
           I'm a <strong>Java Software Engineer</strong> based in Tashkent, Uzbekistan, with close to
           two years of hands-on experience in enterprise application development. Currently at
@@ -366,19 +393,19 @@
       <div class="stats-grid">
         <div class="stat-box">
           <span class="stat-number">~2</span>
-          <span class="stat-label">Years exp.</span>
+          <span class="stat-label" data-i18n="stat1">Years exp.</span>
         </div>
         <div class="stat-box">
           <span class="stat-number">50×</span>
-          <span class="stat-label">SQL speedup</span>
+          <span class="stat-label" data-i18n="stat2">SQL speedup</span>
         </div>
         <div class="stat-box">
           <span class="stat-number">3+</span>
-          <span class="stat-label">Live systems</span>
+          <span class="stat-label" data-i18n="stat3">Live systems</span>
         </div>
         <div class="stat-box">
           <span class="stat-number">EN/UZ</span>
-          <span class="stat-label">Languages</span>
+          <span class="stat-label" data-i18n="stat4">Languages</span>
         </div>
       </div>
     </div>
@@ -388,21 +415,21 @@
 <!-- SKILLS -->
 <section id="skills">
   <div class="section-inner">
-    <p class="section-label">// 02 — Tech Stack</p>
-    <h2 class="section-title">What I work with</h2>
+    <p class="section-label" data-i18n="skills_label">// 02 — Tech Stack</p>
+    <h2 class="section-title" data-i18n="skills_title">What I work with</h2>
     <div class="divider"></div>
     <div class="skills-grid">
       <div class="skill-card">
-        <div class="skill-cat">Languages</div>
-        <div class="skill-name">Backend Core</div>
+        <div class="skill-cat" data-i18n="sk1_cat">Languages</div>
+        <div class="skill-name" data-i18n="sk1_name">Backend Core</div>
         <div class="skill-tags">
           <span class="tag">Java</span><span class="tag">SQL</span>
           <span class="tag">JavaScript</span><span class="tag">Vue.js basic</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Frameworks</div>
-        <div class="skill-name">Spring Ecosystem</div>
+        <div class="skill-cat" data-i18n="sk2_cat">Frameworks</div>
+        <div class="skill-name" data-i18n="sk2_name">Spring Ecosystem</div>
         <div class="skill-tags">
           <span class="tag">Spring Boot</span><span class="tag">Spring Security</span>
           <span class="tag">Spring Data JPA</span><span class="tag">Hibernate</span>
@@ -410,8 +437,8 @@
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Databases & Messaging</div>
-        <div class="skill-name">Data Layer</div>
+        <div class="skill-cat" data-i18n="sk3_cat">Databases & Messaging</div>
+        <div class="skill-name" data-i18n="sk3_name">Data Layer</div>
         <div class="skill-tags">
           <span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
           <span class="tag">MongoDB</span><span class="tag">Redis</span>
@@ -419,8 +446,8 @@
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Tools & Platforms</div>
-        <div class="skill-name">DevOps & Tooling</div>
+        <div class="skill-cat" data-i18n="sk4_cat">Tools & Platforms</div>
+        <div class="skill-name" data-i18n="sk4_name">DevOps & Tooling</div>
         <div class="skill-tags">
           <span class="tag">Docker</span><span class="tag">Git / GitLab</span>
           <span class="tag">Maven</span><span class="tag">IntelliJ IDEA</span>
@@ -428,8 +455,8 @@
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Architecture</div>
-        <div class="skill-name">Design & Patterns</div>
+        <div class="skill-cat" data-i18n="sk5_cat">Architecture</div>
+        <div class="skill-name" data-i18n="sk5_name">Design & Patterns</div>
         <div class="skill-tags">
           <span class="tag">OOP / SOLID</span><span class="tag">Clean Code</span>
           <span class="tag">MVC Pattern</span><span class="tag">Microservices</span>
@@ -437,8 +464,8 @@
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Security</div>
-        <div class="skill-name">Auth & Protection</div>
+        <div class="skill-cat" data-i18n="sk6_cat">Security</div>
+        <div class="skill-name" data-i18n="sk6_name">Auth & Protection</div>
         <div class="skill-tags">
           <span class="tag">JWT</span><span class="tag">Spring Security</span>
           <span class="tag">RBAC</span><span class="tag">BCrypt</span>
@@ -446,16 +473,16 @@
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Problem Solving</div>
-        <div class="skill-name">Algorithms & DS</div>
+        <div class="skill-cat" data-i18n="sk7_cat">Problem Solving</div>
+        <div class="skill-name" data-i18n="sk7_name">Algorithms & DS</div>
         <div class="skill-tags">
           <span class="tag">Data Structures</span><span class="tag">Algorithms</span>
           <span class="tag">LeetCode</span><span class="tag">Performance Opt.</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Collaboration</div>
-        <div class="skill-name">Soft Skills</div>
+        <div class="skill-cat" data-i18n="sk8_cat">Collaboration</div>
+        <div class="skill-name" data-i18n="sk8_name">Soft Skills</div>
         <div class="skill-tags">
           <span class="tag">Cross-team</span><span class="tag">Code Review</span>
           <span class="tag">Agile / Scrum</span><span class="tag">Documentation</span>
@@ -468,39 +495,39 @@
 <!-- SERVICES -->
 <section id="services">
   <div class="section-inner">
-    <p class="section-label">// 03 — Services</p>
-    <h2 class="section-title">What I build for you</h2>
+    <p class="section-label" data-i18n="srv_label">// 03 — Services</p>
+    <h2 class="section-title" data-i18n="srv_title">What I build for you</h2>
     <div class="divider"></div>
     <div class="services-grid">
       <div class="service-card">
         <span class="service-num">01</span>
-        <div class="service-title">Warehouse Management Systems (WMS)</div>
-        <p class="service-desc">End-to-end omborxona boshqaruv tizimlari — tovar kirim-chiqim, qoldiq nazorati, inventarizatsiya va hisobot modullari bilan. Real loyiha tajribasi asosida.</p>
+        <div class="service-title" data-i18n="srv1_title">Warehouse Management Systems (WMS)</div>
+        <p class="service-desc" data-i18n="srv1_desc">End-to-end warehouse management systems — goods receiving/dispatch, stock control, inventory and reporting modules. Built on real project experience.</p>
       </div>
       <div class="service-card">
         <span class="service-num">02</span>
-        <div class="service-title">Do'konlar & Savdo Tizimlari</div>
-        <p class="service-desc">Retail va ulgurji savdo uchun backend — mahsulot katalogi, narxlash, chegirma mexanizmlari, buyurtma boshqaruvi va to'lov integratsiyasi.</p>
+        <div class="service-title" data-i18n="srv2_title">Retail & Trading Systems</div>
+        <p class="service-desc" data-i18n="srv2_desc">Backend for retail and wholesale trade — product catalog, pricing, discount mechanics, order management and payment integration.</p>
       </div>
       <div class="service-card">
         <span class="service-num">03</span>
-        <div class="service-title">Inventarizatsiya Tizimlari</div>
-        <p class="service-desc">Aktivlar, jihozlar va resurslarni real vaqtda kuzatuvchi tizimlar. Barcode/QR integratsiyasi, harakatlar tarixi va avtomatik ogohlantirishlar.</p>
+        <div class="service-title" data-i18n="srv3_title">Inventory Systems</div>
+        <p class="service-desc" data-i18n="srv3_desc">Real-time tracking systems for assets, equipment and resources. Barcode/QR integration, movement history and automated alerts.</p>
       </div>
       <div class="service-card">
         <span class="service-num">04</span>
-        <div class="service-title">SaaS Platformalar</div>
-        <p class="service-desc">Multi-tenant arxitekturada qurilgan bulutga tayyor SaaS mahsulotlar. Obuna tizimlari, foydalanuvchi boshqaruvi, API kalit menejmenti va billing.</p>
+        <div class="service-title" data-i18n="srv4_title">SaaS Platforms</div>
+        <p class="service-desc" data-i18n="srv4_desc">Cloud-ready SaaS products built on multi-tenant architecture. Subscription systems, user management, API key management and billing.</p>
       </div>
       <div class="service-card">
         <span class="service-num">05</span>
-        <div class="service-title">Telegram Bot Ishlab chiqish</div>
-        <p class="service-desc">Biznes jarayonlarini avtomatlashtiruvchi Telegram botlar — buyurtma qabul, xabar yuborish, hisobot generatsiyasi va CRM integratsiyasi bilan.</p>
+        <div class="service-title" data-i18n="srv5_title">Telegram Bot Development</div>
+        <p class="service-desc" data-i18n="srv5_desc">Telegram bots that automate business processes — order acceptance, notifications, report generation and CRM integration.</p>
       </div>
       <div class="service-card">
         <span class="service-num">06</span>
-        <div class="service-title">REST API & Backend Arxitektura</div>
-        <p class="service-desc">Sifatli, hujjatlangan va xavfsiz RESTful API'lar. JWT/OAuth2 autentifikatsiya, Swagger dokumentatsiya, DB optimizatsiyasi va mikroservislar.</p>
+        <div class="service-title" data-i18n="srv6_title">REST API & Backend Architecture</div>
+        <p class="service-desc" data-i18n="srv6_desc">High-quality, documented and secure RESTful APIs. JWT/OAuth2 authentication, Swagger documentation, DB optimization and microservices.</p>
       </div>
     </div>
   </div>
@@ -509,16 +536,16 @@
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-inner">
-    <p class="section-label">// 04 — Experience</p>
-    <h2 class="section-title">Work History</h2>
+    <p class="section-label" data-i18n="exp_label">// 04 — Experience</p>
+    <h2 class="section-title" data-i18n="exp_title">Work History</h2>
     <div class="divider"></div>
     <div class="exp-list">
       <div class="exp-item">
         <div class="exp-date">2024 — Present</div>
         <div>
-          <div class="exp-role">Java Backend Developer</div>
+          <div class="exp-role" data-i18n="exp1_role">Java Backend Developer</div>
           <div class="exp-company">DataPrizma LLC</div>
-          <ul class="exp-bullets">
+          <ul class="exp-bullets" data-i18n="exp1_bullets">
             <li>Developed and maintained backend components for enterprise systems using Java, Spring Boot, and RESTful APIs.</li>
             <li>Integrated the Asset Management System with <strong>SSO authentication</strong> and implemented a custom algorithm to differentiate asset items.</li>
             <li>Delivered key projects: <strong>Warehouse Management</strong> for Avtoritet Car Service, Asset Management, and Restaurant Management Systems.</li>
@@ -530,9 +557,9 @@
       <div class="exp-item">
         <div class="exp-date">2022 — 2024</div>
         <div>
-          <div class="exp-role">Independent Study & Project Development</div>
-          <div class="exp-company">Self-directed / Pet Projects</div>
-          <ul class="exp-bullets">
+          <div class="exp-role" data-i18n="exp2_role">Independent Study & Project Development</div>
+          <div class="exp-company" data-i18n="exp2_company">Self-directed / Pet Projects</div>
+          <ul class="exp-bullets" data-i18n="exp2_bullets">
             <li>Mastered Core Java, OOP, Spring Framework, Hibernate, and relational database design from the ground up.</li>
             <li>Built personal and collaborative projects to develop practical experience with REST APIs and Spring Security.</li>
             <li>Maintained consistent <strong>LeetCode</strong> practice, building strong foundations in algorithms and data structures.</li>
@@ -541,16 +568,16 @@
       </div>
     </div>
 
-    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);margin:60px 0 24px;">Education</h3>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);margin:60px 0 24px;" data-i18n="edu_heading">Education</h3>
     <div class="edu-card">
       <div class="edu-period">2022 — 2026</div>
-      <div class="edu-degree">Bachelor's Degree — Cyber Security Management</div>
-      <div class="edu-school">International Islamic Academy of Uzbekistan</div>
+      <div class="edu-degree" data-i18n="edu1_degree">Bachelor's Degree — Cyber Security Management</div>
+      <div class="edu-school" data-i18n="edu1_school">International Islamic Academy of Uzbekistan</div>
     </div>
     <div class="edu-card">
       <div class="edu-period">2020 — 2022</div>
-      <div class="edu-degree">Exact Sciences — Mathematics & Physics Track</div>
-      <div class="edu-school">Sirajiddinov Academic Lyceum</div>
+      <div class="edu-degree" data-i18n="edu2_degree">Exact Sciences — Mathematics & Physics Track</div>
+      <div class="edu-school" data-i18n="edu2_school">Sirajiddinov Academic Lyceum</div>
     </div>
   </div>
 </section>
@@ -558,12 +585,12 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-inner">
-    <p class="section-label">// 05 — Contact</p>
-    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-label" data-i18n="contact_label">// 05 — Contact</p>
+    <h2 class="section-title" data-i18n="contact_title">Get in Touch</h2>
     <div class="divider"></div>
     <div class="contact-grid">
       <div>
-        <p style="color:var(--slate);line-height:1.9;font-size:0.95rem;margin-bottom:36px;">
+        <p style="color:var(--slate);line-height:1.9;font-size:0.95rem;margin-bottom:36px;" data-i18n="contact_desc">
           Open for freelance projects, collaborations, and interesting engineering challenges.
           I respond to all messages promptly — let's build something together.
         </p>
@@ -591,13 +618,13 @@
         </div>
       </div>
       <div style="background:var(--navy-mid);border:1px solid var(--border);padding:36px;">
-        <p style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">// Availability</p>
-        <p style="color:var(--slate);font-size:0.9rem;line-height:1.85;margin-bottom:28px;">
-          Employed full-time at DataPrizma LLC and <span style="color:var(--off-white);font-weight:500;">available for freelance projects</span> in parallel — particularly WMS, SaaS platforms, Telegram bots, and custom backend systems.
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;" data-i18n="avail_label">// Availability</p>
+        <p style="color:var(--slate);font-size:0.9rem;line-height:1.85;margin-bottom:28px;" data-i18n="avail_desc">
+          Employed full-time at DataPrizma LLC and <span style="color:var(--off-white);font-weight:500;" data-i18n="avail_span">available for freelance projects</span> in parallel — particularly WMS, SaaS platforms, Telegram bots, and custom backend systems.
         </p>
         <p style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--slate);line-height:2;">
-          📍 Tashkent, Uzbekistan<br>
-          🌐 English (Fluent) &nbsp;·&nbsp; Uzbek (Native)<br>
+          📍 <span data-i18n="location">Tashkent, Uzbekistan</span><br>
+          🌐 <span data-i18n="langs_spoken">English (Fluent) · Uzbek (Native)</span><br>
           📞 +998 93 579-15-49
         </p>
       </div>
@@ -608,8 +635,231 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-name">Javokhir Ganiboev — Javier</div>
-  <div class="footer-copy">© 2025 · Java Software Engineer · Tashkent, UZ</div>
+  <div class="footer-copy" data-i18n="footer_copy">© 2025 · Java Software Engineer · Tashkent, UZ</div>
 </footer>
 
+<script>
+const translations = {
+  en: {
+    nav_about: "About",
+    nav_stack: "Stack",
+    nav_services: "Services",
+    nav_exp: "Experience",
+    nav_contact: "Contact",
+    hero_eyebrow: "// Java Software Engineer",
+    hero_desc: `Middle Java Backend Developer with <strong>nearly 2 years of enterprise experience</strong>. I design and ship production-grade systems using <strong>Spring Boot, RESTful APIs</strong>, and clean architecture — currently at <strong>DataPrizma LLC</strong>, building systems that operate at scale.`,
+    hero_cta1: "Get in Touch",
+    hero_cta2: "View Services →",
+    about_label: "// 01 — About",
+    about_title: "Who am I?",
+    about_text: `<p>I'm a <strong>Java Software Engineer</strong> based in Tashkent, Uzbekistan, with close to two years of hands-on experience in enterprise application development. Currently at <strong>DataPrizma LLC</strong>, where I build warehouse, asset, and restaurant management systems running in real production environments.</p><p>I write <strong>clean, maintainable, and scalable backend code</strong> following industry best practices — SOLID principles, clean architecture, and event-driven design. I've achieved SQL query optimizations of up to <strong>50× faster execution</strong>, integrated SSO authentication pipelines, and delivered cross-functional projects alongside QA, frontend, and DevOps teams.</p><p>Alongside engineering, I'm completing a degree in <strong>Cyber Security Management</strong> at the International Islamic Academy of Uzbekistan — which keeps my perspective sharp when building secure, resilient systems. I stay algorithmically fit through consistent <strong>LeetCode</strong> practice.</p>`,
+    stat1: "Years exp.",
+    stat2: "SQL speedup",
+    stat3: "Live systems",
+    stat4: "Languages",
+    skills_label: "// 02 — Tech Stack",
+    skills_title: "What I work with",
+    sk1_cat: "Languages", sk1_name: "Backend Core",
+    sk2_cat: "Frameworks", sk2_name: "Spring Ecosystem",
+    sk3_cat: "Databases & Messaging", sk3_name: "Data Layer",
+    sk4_cat: "Tools & Platforms", sk4_name: "DevOps & Tooling",
+    sk5_cat: "Architecture", sk5_name: "Design & Patterns",
+    sk6_cat: "Security", sk6_name: "Auth & Protection",
+    sk7_cat: "Problem Solving", sk7_name: "Algorithms & DS",
+    sk8_cat: "Collaboration", sk8_name: "Soft Skills",
+    srv_label: "// 03 — Services",
+    srv_title: "What I build for you",
+    srv1_title: "Warehouse Management Systems (WMS)",
+    srv1_desc: "End-to-end warehouse management systems — goods receiving/dispatch, stock control, inventory and reporting modules. Built on real project experience.",
+    srv2_title: "Retail & Trading Systems",
+    srv2_desc: "Backend for retail and wholesale trade — product catalog, pricing, discount mechanics, order management and payment integration.",
+    srv3_title: "Inventory Systems",
+    srv3_desc: "Real-time tracking systems for assets, equipment and resources. Barcode/QR integration, movement history and automated alerts.",
+    srv4_title: "SaaS Platforms",
+    srv4_desc: "Cloud-ready SaaS products built on multi-tenant architecture. Subscription systems, user management, API key management and billing.",
+    srv5_title: "Telegram Bot Development",
+    srv5_desc: "Telegram bots that automate business processes — order acceptance, notifications, report generation and CRM integration.",
+    srv6_title: "REST API & Backend Architecture",
+    srv6_desc: "High-quality, documented and secure RESTful APIs. JWT/OAuth2 authentication, Swagger documentation, DB optimization and microservices.",
+    exp_label: "// 04 — Experience",
+    exp_title: "Work History",
+    exp1_role: "Java Backend Developer",
+    exp1_bullets: `<li>Developed and maintained backend components for enterprise systems using Java, Spring Boot, and RESTful APIs.</li><li>Integrated the Asset Management System with <strong>SSO authentication</strong> and implemented a custom algorithm to differentiate asset items.</li><li>Delivered key projects: <strong>Warehouse Management</strong> for Avtoritet Car Service, Asset Management, and Restaurant Management Systems.</li><li>Optimized SQL queries achieving <strong>10× – 50× performance improvements</strong> across critical data operations.</li><li>Collaborated with QA, frontend, and DevOps teams following <strong>clean architecture</strong> and industry best practices.</li>`,
+    exp2_role: "Independent Study & Project Development",
+    exp2_company: "Self-directed / Pet Projects",
+    exp2_bullets: `<li>Mastered Core Java, OOP, Spring Framework, Hibernate, and relational database design from the ground up.</li><li>Built personal and collaborative projects to develop practical experience with REST APIs and Spring Security.</li><li>Maintained consistent <strong>LeetCode</strong> practice, building strong foundations in algorithms and data structures.</li>`,
+    edu_heading: "Education",
+    edu1_degree: "Bachelor's Degree — Cyber Security Management",
+    edu1_school: "International Islamic Academy of Uzbekistan",
+    edu2_degree: "Exact Sciences — Mathematics & Physics Track",
+    edu2_school: "Sirajiddinov Academic Lyceum",
+    contact_label: "// 05 — Contact",
+    contact_title: "Get in Touch",
+    contact_desc: "Open for freelance projects, collaborations, and interesting engineering challenges. I respond to all messages promptly — let's build something together.",
+    avail_label: "// Availability",
+    avail_desc: `Employed full-time at DataPrizma LLC and <span style="color:var(--off-white);font-weight:500;">available for freelance projects</span> in parallel — particularly WMS, SaaS platforms, Telegram bots, and custom backend systems.`,
+    avail_span: "available for freelance projects",
+    location: "Tashkent, Uzbekistan",
+    langs_spoken: "English (Fluent) · Uzbek (Native)",
+    footer_copy: "© 2025 · Java Software Engineer · Tashkent, UZ",
+  },
+
+  ru: {
+    nav_about: "О себе",
+    nav_stack: "Стек",
+    nav_services: "Услуги",
+    nav_exp: "Опыт",
+    nav_contact: "Контакт",
+    hero_eyebrow: "// Java-разработчик",
+    hero_desc: `Middle Java Backend Developer с <strong>почти 2 годами корпоративного опыта</strong>. Проектирую и разрабатываю production-системы на <strong>Spring Boot, RESTful API</strong> и чистой архитектуре — в настоящее время в <strong>DataPrizma LLC</strong>.`,
+    hero_cta1: "Связаться",
+    hero_cta2: "Услуги →",
+    about_label: "// 01 — О себе",
+    about_title: "Кто я?",
+    about_text: `<p>Я <strong>Java Software Engineer</strong> из Ташкента, Узбекистан, с почти двухлетним опытом разработки корпоративных приложений. В настоящее время работаю в <strong>DataPrizma LLC</strong>, где создаю системы управления складом, активами и рестораном в реальных production-средах.</p><p>Пишу <strong>чистый, поддерживаемый и масштабируемый backend-код</strong> по лучшим практикам — принципы SOLID, чистая архитектура и event-driven дизайн. Достиг оптимизации SQL-запросов до <strong>50× ускорения</strong>, интегрировал SSO-аутентификацию, вёл кросс-функциональные проекты вместе с QA, frontend и DevOps-командами.</p><p>Параллельно с инженерией заканчиваю степень по <strong>Управлению кибербезопасностью</strong> в Международной исламской академии Узбекистана — это держит взгляд острым при построении безопасных систем. Поддерживаю алгоритмическую форму через <strong>LeetCode</strong>.</p>`,
+    stat1: "Лет опыта",
+    stat2: "Ускорение SQL",
+    stat3: "Живых систем",
+    stat4: "Языки",
+    skills_label: "// 02 — Технологии",
+    skills_title: "С чем я работаю",
+    sk1_cat: "Языки", sk1_name: "Backend Core",
+    sk2_cat: "Фреймворки", sk2_name: "Spring Ecosystem",
+    sk3_cat: "БД и Мессаджинг", sk3_name: "Слой данных",
+    sk4_cat: "Инструменты", sk4_name: "DevOps & Tooling",
+    sk5_cat: "Архитектура", sk5_name: "Дизайн и паттерны",
+    sk6_cat: "Безопасность", sk6_name: "Аутентификация",
+    sk7_cat: "Алгоритмы", sk7_name: "Структуры данных",
+    sk8_cat: "Командная работа", sk8_name: "Soft Skills",
+    srv_label: "// 03 — Услуги",
+    srv_title: "Что я строю для вас",
+    srv1_title: "Системы управления складом (WMS)",
+    srv1_desc: "Комплексные складские системы — приёмка/отгрузка товаров, контроль остатков, инвентаризация и модули отчётности. На основе реального проектного опыта.",
+    srv2_title: "Розничные и торговые системы",
+    srv2_desc: "Backend для розничной и оптовой торговли — каталог товаров, ценообразование, механики скидок, управление заказами и интеграция оплаты.",
+    srv3_title: "Системы инвентаризации",
+    srv3_desc: "Системы отслеживания активов, оборудования и ресурсов в реальном времени. Интеграция штрих-кодов/QR, история движений и автоматические уведомления.",
+    srv4_title: "SaaS-платформы",
+    srv4_desc: "Облачные SaaS-продукты на мультитенантной архитектуре. Системы подписки, управление пользователями, API-ключи и биллинг.",
+    srv5_title: "Разработка Telegram-ботов",
+    srv5_desc: "Telegram-боты для автоматизации бизнес-процессов — приём заказов, уведомления, генерация отчётов и CRM-интеграция.",
+    srv6_title: "REST API и Backend-архитектура",
+    srv6_desc: "Качественные, задокументированные и защищённые RESTful API. Аутентификация JWT/OAuth2, документация Swagger, оптимизация БД и микросервисы.",
+    exp_label: "// 04 — Опыт",
+    exp_title: "История работы",
+    exp1_role: "Java Backend Developer",
+    exp1_bullets: `<li>Разрабатывал и поддерживал backend-компоненты для корпоративных систем на Java, Spring Boot и RESTful API.</li><li>Интегрировал систему управления активами с <strong>SSO-аутентификацией</strong> и реализовал алгоритм для различения позиций активов.</li><li>Реализовал ключевые проекты: <strong>Warehouse Management</strong> для Avtoritet Car Service, Asset Management и Restaurant Management Systems.</li><li>Оптимизировал SQL-запросы, достигнув <strong>10× – 50× ускорения</strong> на критических операциях с данными.</li><li>Работал в связке с QA, frontend и DevOps-командами, следуя <strong>чистой архитектуре</strong> и лучшим практикам.</li>`,
+    exp2_role: "Самостоятельное обучение и разработка проектов",
+    exp2_company: "Pet Projects / Личные проекты",
+    exp2_bullets: `<li>Освоил Core Java, ООП, Spring Framework, Hibernate и проектирование реляционных баз данных с нуля.</li><li>Создавал личные и совместные проекты для получения практического опыта с REST API и Spring Security.</li><li>Регулярно практиковал <strong>LeetCode</strong>, формируя прочную базу в алгоритмах и структурах данных.</li>`,
+    edu_heading: "Образование",
+    edu1_degree: "Бакалавр — Управление кибербезопасностью",
+    edu1_school: "Международная исламская академия Узбекистана",
+    edu2_degree: "Точные науки — Математика и физика",
+    edu2_school: "Академический лицей Сираджиддинова",
+    contact_label: "// 05 — Контакт",
+    contact_title: "Связаться",
+    contact_desc: "Открыт для фриланс-проектов, коллабораций и интересных инженерных задач. Отвечаю на все сообщения быстро — давайте создадим что-то вместе.",
+    avail_label: "// Доступность",
+    avail_desc: `Работаю полный день в DataPrizma LLC и <span style="color:var(--off-white);font-weight:500;">открыт для фриланс-проектов</span> параллельно — особенно WMS, SaaS-платформы, Telegram-боты и кастомные backend-системы.`,
+    avail_span: "открыт для фриланс-проектов",
+    location: "Ташкент, Узбекистан",
+    langs_spoken: "Английский (свободно) · Узбекский (родной)",
+    footer_copy: "© 2025 · Java Software Engineer · Ташкент, УЗ",
+  },
+
+  uz: {
+    nav_about: "Men haqimda",
+    nav_stack: "Stek",
+    nav_services: "Xizmatlar",
+    nav_exp: "Tajriba",
+    nav_contact: "Aloqa",
+    hero_eyebrow: "// Java dasturiy muhandis",
+    hero_desc: `<strong>Taxminan 2 yillik korporativ tajriba</strong>ga ega Middle Java Backend Developer. <strong>Spring Boot, RESTful API</strong> va toza arxitektura asosida production tizimlari yarataman — hozirda <strong>DataPrizma LLC</strong>da ishlayman.`,
+    hero_cta1: "Bog'lanish",
+    hero_cta2: "Xizmatlar →",
+    about_label: "// 01 — Men haqimda",
+    about_title: "Men kimman?",
+    about_text: `<p>Men Toshkent, O'zbekistondagi <strong>Java Software Engineer</strong>man, korporativ ilovalar ishlab chiqishda deyarli ikki yillik amaliy tajribaga egaman. Hozirda <strong>DataPrizma LLC</strong>da omborxona, aktivlar va restoran boshqaruv tizimlarini yarataman.</p><p><strong>Toza, qo'llab-quvvatlanadigan va kengaytiriladigan backend kod</strong> yozaman — SOLID tamoyillari, toza arxitektura va event-driven dizayn bo'yicha. SQL so'rovlarini <strong>50 baravar tezlashtirdim</strong>, SSO autentifikatsiyasini integratsiya qildim va QA, frontend va DevOps jamoalari bilan birgalikda loyihalar yetkazdim.</p><p>Muhandislik bilan bir qatorda O'zbekiston Xalqaro Islom akademiyasida <strong>Kiberxavfsizlik menejment</strong> bo'yicha bakalavr darajasini tugatmoqdaman. <strong>LeetCode</strong> orqali algoritmik shaklda qolaman.</p>`,
+    stat1: "Yillik tajriba",
+    stat2: "SQL tezlashtirish",
+    stat3: "Jonli tizimlar",
+    stat4: "Tillar",
+    skills_label: "// 02 — Texnologiyalar",
+    skills_title: "Nima bilan ishlayman",
+    sk1_cat: "Tillar", sk1_name: "Backend Core",
+    sk2_cat: "Freymvorklar", sk2_name: "Spring Ecosystem",
+    sk3_cat: "MB va Xabarlar", sk3_name: "Ma'lumotlar qatlami",
+    sk4_cat: "Vositalar", sk4_name: "DevOps & Tooling",
+    sk5_cat: "Arxitektura", sk5_name: "Dizayn va patternlar",
+    sk6_cat: "Xavfsizlik", sk6_name: "Autentifikatsiya",
+    sk7_cat: "Muammo yechish", sk7_name: "Algoritmlar va DS",
+    sk8_cat: "Hamkorlik", sk8_name: "Soft Skills",
+    srv_label: "// 03 — Xizmatlar",
+    srv_title: "Siz uchun nima qurishim",
+    srv1_title: "Omborxona boshqaruv tizimlari (WMS)",
+    srv1_desc: "To'liq omborxona boshqaruv tizimlari — tovar kirim-chiqim, qoldiq nazorati, inventarizatsiya va hisobot modullari. Real loyiha tajribasi asosida.",
+    srv2_title: "Do'konlar va Savdo tizimlari",
+    srv2_desc: "Chakana va ulgurji savdo uchun backend — mahsulot katalogi, narxlash, chegirma mexanizmlari, buyurtma boshqaruvi va to'lov integratsiyasi.",
+    srv3_title: "Inventarizatsiya tizimlari",
+    srv3_desc: "Aktivlar, jihozlar va resurslarni real vaqtda kuzatuvchi tizimlar. Barcode/QR integratsiyasi, harakatlar tarixi va avtomatik ogohlantirishlar.",
+    srv4_title: "SaaS Platformalar",
+    srv4_desc: "Multi-tenant arxitekturada qurilgan bulutga tayyor SaaS mahsulotlar. Obuna tizimlari, foydalanuvchi boshqaruvi, API kalit menejmenti va billing.",
+    srv5_title: "Telegram Bot ishlab chiqish",
+    srv5_desc: "Biznes jarayonlarini avtomatlashtiruvchi Telegram botlar — buyurtma qabul, xabar yuborish, hisobot generatsiyasi va CRM integratsiyasi bilan.",
+    srv6_title: "REST API va Backend Arxitektura",
+    srv6_desc: "Sifatli, hujjatlangan va xavfsiz RESTful API'lar. JWT/OAuth2 autentifikatsiya, Swagger dokumentatsiya, DB optimizatsiyasi va mikroservislar.",
+    exp_label: "// 04 — Tajriba",
+    exp_title: "Ish tarixi",
+    exp1_role: "Java Backend Developer",
+    exp1_bullets: `<li>Java, Spring Boot va RESTful API yordamida korporativ tizimlar uchun backend komponentlarini ishlab chiqdi va qo'llab-quvvatladi.</li><li>Aktivlar boshqaruv tizimini <strong>SSO autentifikatsiyasi</strong> bilan integratsiya qildi va aktivlarni farqlash uchun maxsus algoritm joriy etdi.</li><li>Asosiy loyihalarni yetkazdi: Avtoritet Car Service uchun <strong>Omborxona boshqaruvi</strong>, Aktivlar boshqaruvi va Restoran boshqaruv tizimlari.</li><li>SQL so'rovlarini optimallashtirdi va muhim ma'lumot operatsiyalarida <strong>10× – 50× samaradorlik yaxshilanishiga</strong> erishdi.</li><li>QA, frontend va DevOps jamoalari bilan <strong>toza arxitektura</strong> va sanoat eng yaxshi amaliyotlariga rioya qilgan holda hamkorlik qildi.</li>`,
+    exp2_role: "Mustaqil o'rganish va loyiha ishlab chiqish",
+    exp2_company: "O'z loyihalar / Pet Projects",
+    exp2_bullets: `<li>Core Java, OOP, Spring Framework, Hibernate va relyatsion ma'lumotlar bazasi dizaynini noldan o'zlashtirildi.</li><li>REST API va Spring Security bilan amaliy tajriba orttirish uchun shaxsiy va hamkorlikdagi loyihalar yaratildi.</li><li>Algoritmlar va ma'lumotlar strukturalarida mustahkam poydevor qurish uchun <strong>LeetCode</strong>da muntazam mashq qilindi.</li>`,
+    edu_heading: "Ta'lim",
+    edu1_degree: "Bakalavr — Kiberxavfsizlik menejmenti",
+    edu1_school: "O'zbekiston Xalqaro Islom akademiyasi",
+    edu2_degree: "Aniq fanlar — Matematika va fizika yo'nalishi",
+    edu2_school: "Sirojiddinov akademik litseyi",
+    contact_label: "// 05 — Aloqa",
+    contact_title: "Bog'lanish",
+    contact_desc: "Frilanс loyihalar, hamkorlik va qiziqarli muhandislik muammolari uchun ochiqman. Barcha xabarlarga tezda javob beraman — keling, birga quraylik.",
+    avail_label: "// Mavjudlik",
+    avail_desc: `DataPrizma LLC da to'liq vaqt ishlayapman va parallel ravishda <span style="color:var(--off-white);font-weight:500;">frilanс loyihalarga ochiqman</span> — ayniqsa WMS, SaaS platformalar, Telegram botlar va maxsus backend tizimlar.</span>`,
+    avail_span: "frilanс loyihalarga ochiqman",
+    location: "Toshkent, O'zbekiston",
+    langs_spoken: "Ingliz (ravon) · O'zbek (ona tili)",
+    footer_copy: "© 2025 · Java dasturiy muhandis · Toshkent, UZ",
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+
+  // Update lang buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+
+  // Update html lang
+  document.documentElement.lang = lang;
+
+  // Fade out
+  const els = document.querySelectorAll('[data-i18n]');
+  els.forEach(el => el.classList.add('lang-fade'));
+
+  setTimeout(() => {
+    els.forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        el.innerHTML = t[key];
+      }
+    });
+    els.forEach(el => el.classList.remove('lang-fade'));
+  }, 180);
+}
+</script>
 </body>
 </html>
